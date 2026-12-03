@@ -2,8 +2,12 @@ package dsa.arraylist;
 
 public class ArrayList {
 
-    private int [] elements = new int[5];
-    private int size = 0;
+    private int [] elements;
+    private int size;
+
+    public ArrayList() {
+        elements = new int[10];
+    }
 
     public boolean isEmpty(){
         return size == 0;

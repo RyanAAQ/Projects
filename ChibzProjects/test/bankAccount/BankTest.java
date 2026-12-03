@@ -13,7 +13,7 @@ public class BankTest {
 
     @BeforeEach
     public void setUp() {
-        bank = new Bank("MyBank");
+        bank = new Bank("MyBank", "044"); // Access Bank code used for testing
         Account account = bank.registerCustomer("Ryan", "Ariyo", "1234");
         accountNumber = account.getNumber();
     }

@@ -4,11 +4,21 @@ import java.util.ArrayList;
 
 public class Bank {
     private String name;
+    private String bankCode;
     private ArrayList<Account> accounts = new ArrayList<>();
-    private int nextAccountNumber = 1000;
+    private int nextSerial = 1;
 
-    public Bank(String name) {
+
+    public Bank(String name, String bankCode) {
+        if (bankCode == null || bankCode.length() != 3) {
+            throw new IllegalArgumentException("Bank code must be exactly 3 digits");
+        }
         this.name = name;
+        this.bankCode = bankCode;
+    }
+
+    public String getBankCode() {
+        return bankCode;
     }
 
     public boolean accountExists(String accountNumber) {
@@ -25,10 +35,11 @@ public class Bank {
     }
 
     public Account registerCustomer(String firstName, String lastName, String pin) {
-        String accountNumber = String.valueOf(nextAccountNumber);
+        String serial = NubanGenerator.formatSerial(nextSerial);
+        String accountNumber = NubanGenerator.generateAccountNumber(bankCode, serial);
         Account account = new Account(firstName, lastName, accountNumber, pin);
         accounts.add(account);
-        nextAccountNumber++;
+        nextSerial++;
         return account;
     }
 

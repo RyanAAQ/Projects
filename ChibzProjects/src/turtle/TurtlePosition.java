@@ -15,11 +15,19 @@ public class TurtlePosition {
         this.column += steps;
     }
 
+    public void decreaseColumnBy(int steps) {
+        this.column -= steps;
+    }
+
     public String toString(){
         return "(" + row + ", " + column + ")";
     }
 
     public void increaseRowBy(int steps) {
         this.row += steps;
+    }
+
+    public void decreaseRowBy(int steps) {
+        this.row -= steps;
     }
 }

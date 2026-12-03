@@ -1,24 +1,26 @@
 package turtle;
 
 public enum Directions {
-    EAST("North", "South"),
-    NORTH("West", "East"),
-    SOUTH("East", "West"),
-    WEST("South", "North");
-
-    private String left;
-    private String right;
-
-    Directions(String left, String right) {
-        this.left = left;
-        this.right = right;
-    }
+    EAST,
+    NORTH,
+    SOUTH,
+    WEST;
 
     public Directions getLeft() {
-        return Directions.valueOf(this.left.toUpperCase());
+        return switch (this) {
+            case EAST -> NORTH;
+            case NORTH -> WEST;
+            case WEST -> SOUTH;
+            case SOUTH -> EAST;
+        };
     }
 
     public Directions getRight() {
-        return Directions.valueOf(this.right.toUpperCase());
+        return switch (this) {
+            case EAST -> SOUTH;
+            case SOUTH -> WEST;
+            case WEST -> NORTH;
+            case NORTH -> EAST;
+        };
     }
 }

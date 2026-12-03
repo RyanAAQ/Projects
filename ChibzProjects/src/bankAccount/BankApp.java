@@ -7,8 +7,8 @@ public class BankApp {
     static Scanner input = new Scanner(System.in);
 
     public static void main(String[] args) {
-        banks.addBank(new Bank("ChibzBank"));
-        banks.addBank(new Bank("GTBbank"));
+        banks.addBank(new Bank("ChibzBank", "100")); // fictional code for demo
+        banks.addBank(new Bank("GTBbank", "058"));  // GTBank CBN code
 
         System.out.println("=== Welcome to the Greatest Banking System To Ever Exist Bruh ===");
         System.out.println("Available banks: ChibzBank, GTBBank");
